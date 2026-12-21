@@ -1,0 +1,32 @@
+{
+  "name": "Quick Actions",
+  "size": "2x1",
+  "supportedSizes": ["1x1", "2x1", "2x2"],
+  "pinned": false,
+  "position": [-40, 496],
+  "scripts": {
+    "ip": {
+      "run": "powershell.exe",
+      "args": ["-NoProfile", "-NonInteractive", "-Command",
+        "(Get-NetIPAddress -AddressFamily IPv4 | Where-Object { $_.InterfaceAlias -notmatch 'Loopback|vEthernet|WSL' -and $_.PrefixOrigin -ne 'WellKnown' } | Select-Object -First 1).IPAddress"],
+      "timeout": 10
+    },
+    "disk": {
+      "run": "powershell.exe",
+      "args": ["-NoProfile", "-NonInteractive", "-Command",
+        "$d = Get-PSDrive C; '{0:N0} GB free of {1:N0} GB' -f ($d.Free/1GB), (($d.Used + $d.Free)/1GB)"],
+      "timeout": 10
+    },
+    "top": {
+      "run": "powershell.exe",
+      "args": ["-NoProfile", "-NonInteractive", "-Command",
+        "(Get-Process | Sort-Object WorkingSet64 -Descending | Select-Object -First 3 | ForEach-Object { '{0} {1:N0} MB' -f $_.ProcessName, ($_.WorkingSet64/1MB) }) -join '  ·  '"],
+      "timeout": 10
+    },
+    "lock": {
+      "run": "rundll32.exe",
+      "args": ["user32.dll,LockWorkStation"],
+      "timeout": 5
+    }
+  }
+}

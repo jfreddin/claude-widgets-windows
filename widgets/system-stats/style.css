@@ -1,0 +1,101 @@
+:root {
+  --surface: #0E0F11;          /* jet-black terminal */
+  --ink: #E7E9EC;
+  --inset: #17191D;
+  --hairline: rgba(255, 255, 255, 0.08);
+  --green: #7CF29A;
+  --blue: #8AB4FF;
+  --warn: #FFB547;
+  --hot: #FF6B5E;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 14px 16px 12px;
+  font-size: var(--text-min);
+}
+
+/* ---- Prompt line ----------------------------------------------------------- */
+
+.prompt { font-size: var(--text-min); }
+.path { color: var(--blue); }
+.sigil { color: var(--green); }
+.cursor {
+  display: inline-block;
+  width: 7px;
+  height: 13px;
+  margin-left: 4px;
+  vertical-align: -2px;
+  background: var(--ink);
+  animation: cursor 1.2s steps(1, end) infinite;
+}
+@keyframes cursor { 50% { opacity: 0; } }
+
+/* ---- Hero readout + segmented bars ---------------------------------------- */
+
+.main { display: flex; align-items: center; gap: 18px; }
+
+.readout { width: 92px; flex: none; }
+.readout .hero {
+  font-size: 46px;
+  color: var(--green);
+  transition: color 0.4s;
+}
+.readout .hero small { font-size: 20px; margin-left: 2px; opacity: 0.82; letter-spacing: 0; }
+.readout .meta { margin-top: 4px; }
+.warm .readout .hero { color: var(--warn); }
+.hot .readout .hero { color: var(--hot); }
+
+.bars { flex: 1; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.bar { display: flex; align-items: center; gap: 8px; }
+.bar .k { width: 26px; opacity: 0.82; }
+.bar .v { width: 30px; text-align: right; }
+
+.seg { flex: 1; display: flex; gap: 2px; min-width: 0; }
+.seg i {
+  flex: 1;
+  min-width: 3px;
+  height: 14px;
+  border-radius: 1.5px;
+  background: var(--c);
+  opacity: 0.14;
+  transition: opacity 0.35s var(--ease) calc(var(--i) * 18ms);
+}
+.seg i.on { opacity: 1; }
+.bar.cpu { --c: var(--green); }
+.bar.mem { --c: var(--blue); }
+.warm .bar.cpu { --c: var(--warn); }
+.hot .bar.cpu { --c: var(--hot); }
+.bar.mem.warm { --c: var(--warn); }
+.bar.mem.hot { --c: var(--hot); }
+
+/* ---- Inset footer ---------------------------------------------------------- */
+
+.foot { font-size: var(--text-min); padding: 7px 12px; }
+.foot b { font-weight: 500; }
+.dim { opacity: 0.82; }
+
+/* ---- Sizes ----------------------------------------------------------------- */
+
+.cores { display: none; }
+
+/* 1x1: prompt, hero, two bars. The network footer is the first thing to go. */
+.widget-card[data-size="1x1"] #uptime,
+.widget-card[data-size="1x1"] .foot { display: none; }
+.widget-card[data-size="1x1"] .main { flex-direction: column; align-items: stretch; gap: 12px; }
+.widget-card[data-size="1x1"] .readout { width: auto; display: flex; align-items: baseline; gap: 8px; }
+.widget-card[data-size="1x1"] .bars { gap: 8px; }
+
+/* 2x2: a bigger hero and a per-core segment matrix. */
+.widget-card[data-size="2x2"] { padding: 18px 20px 16px; }
+.widget-card[data-size="2x2"] .readout { width: 120px; }
+.widget-card[data-size="2x2"] .readout .hero { font-size: 60px; }
+.widget-card[data-size="2x2"] .cores { display: flex; flex-direction: column; gap: 8px; }
+.core-grid { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 3px; height: 104px; }
+.core { display: flex; flex-direction: column-reverse; gap: 2px; }
+.core i { flex: 1; border-radius: 1.5px; background: var(--green); opacity: 0.12; transition: opacity 0.35s var(--ease); }
+.core i.on { opacity: 1; }
+.core.warm i { background: var(--warn); }
+.core.hot i { background: var(--hot); }

@@ -1,0 +1,26 @@
+{
+  "_note": "Sample daily signup counts, Monday first, seen from a fixed mid-week moment (asOf) so the sample looks like a typical Thursday. Real data replaces this via loadSignups() in main.js and uses the real clock.",
+  "metric": "Signups",
+  "asOf": {
+    "weekday": "Thursday",
+    "time": "14:00"
+  },
+  "lastWeek": [
+    1038,
+    1094,
+    1004,
+    1065,
+    1130,
+    865,
+    790
+  ],
+  "thisWeek": [
+    1120,
+    1185,
+    1095,
+    1187,
+    1240,
+    950,
+    860
+  ]
+}

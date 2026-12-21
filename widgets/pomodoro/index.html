@@ -1,0 +1,44 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="/_kit/kit.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="card">
+    <div class="dial">
+      <div class="head">
+        <svg class="tomato" viewBox="0 0 20 20" aria-hidden="true">
+          <path d="M10 5.5c4.4 0 7.5 2.6 7.5 6.2S14.4 18 10 18 2.5 15.3 2.5 11.7 5.6 5.5 10 5.5z"/>
+          <path d="M10 5.5V2.5M10 5.5L7 4M10 5.5l3-1.5M10 5.5L8.2 7.6M10 5.5l1.8 2.1"/>
+        </svg>
+        <span id="phase">Focus</span>
+      </div>
+      <div class="hero num" id="time">25:00</div>
+      <div class="meta" id="ends">25 min</div>
+    </div>
+
+    <div class="deck">
+      <div class="segmented" id="modes">
+        <button data-mode="focus">Focus</button>
+        <button data-mode="short">Short break</button>
+        <button data-mode="long">Long break</button>
+      </div>
+      <div class="rounds" id="rounds" title="Focus rounds before a long break"></div>
+      <div class="ticks" id="ticks" title="One segment per minute"></div>
+      <div class="round-lbl" id="roundLbl">Round 1 of 4</div>
+      <div class="actions">
+        <button class="pill go" id="go">Start</button>
+        <button class="icon-btn skip" id="skip" title="Skip to next phase" aria-label="Skip to next phase">
+          <svg viewBox="0 0 16 16"><path d="M3.5 3.5l6 4.5-6 4.5z"/><path d="M12.5 3.5v9"/></svg>
+        </button>
+        <button class="icon-btn reset" id="reset" title="Reset timer · again to restart the cycle" aria-label="Reset timer">
+          <svg viewBox="0 0 16 16"><path d="M2.8 8a5.2 5.2 0 1 0 1.6-3.8"/><path d="M4.4 1.8v2.6H7"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+  <script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "name": "Airmail",
+  "size": "2x1",
+  "supportedSizes": ["1x1", "2x1", "2x2"],
+  "pinned": false,
+  "position": [-482, 40],
+  "scripts": {
+    "compose": {
+      "run": "powershell.exe",
+      "args": ["-NoProfile", "-NonInteractive", "-Command",
+        "$u = $env:WIDGET_INPUT; if ($u -is [string] -and $u.StartsWith('https://mail.google.com/mail/') -and $u -notmatch '\\s') { Start-Process $u } else { [Console]::Error.WriteLine('Only Gmail compose links can be opened'); exit 2 }"],
+      "timeout": 10
+    }
+  }
+}

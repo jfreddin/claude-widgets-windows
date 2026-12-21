@@ -1,0 +1,136 @@
+:root {
+  --surface: #DDF53A;               /* electric lime, the court ball */
+  --ink: #1F2409;                   /* deep olive ink, never black */
+  --tile-top: #232908;
+  --tile-bottom: #1C2106;
+  --digit: #DDF53A;                 /* knockout digits in the card color */
+  --radius: 28px;
+  --pad: 18px;
+  --tile-h: 88px;                   /* ~45% of the 196px card */
+  --tile-r: 12px;
+  --digit-size: 66px;
+}
+
+/* Three bands: labels, the two scores, and the foot row. */
+.card { display: flex; flex-direction: column; justify-content: space-between; color: var(--ink); }
+
+/* ---- Score board: each side is one big tap target ------------------------- */
+
+.board { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.side { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.lbl { font-size: 15px; font-weight: 600; letter-spacing: -0.01em; padding-left: 2px; }
+
+.tiles {
+  display: flex;
+  gap: 4px;
+  width: 100%;
+  height: var(--tile-h);
+  border-radius: var(--tile-r);
+  transition: transform 0.14s var(--ease);
+}
+/* Tactile press: the tiles sink a little under the finger, then spring back. */
+.tiles:hover { transform: translateY(-1px); }
+.tiles:active { transform: translateY(1px) scale(0.965); transition-duration: 0.06s; }
+.tiles:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.tiles.hit { animation: hit 0.32s var(--spring); }
+@keyframes hit { 0% { transform: scale(0.95); } 100% { transform: none; } }
+
+.tile {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  height: var(--tile-h);
+  border-radius: var(--tile-r);
+  perspective: 260px;
+  pointer-events: none;
+}
+.half, .flap { position: absolute; left: 0; right: 0; height: 50%; overflow: hidden; }
+.half.top, .flap.top { top: 0; background: var(--tile-top); border-radius: var(--tile-r) var(--tile-r) 0 0; }
+.half.bottom, .flap.bottom { bottom: 0; background: var(--tile-bottom); border-radius: 0 0 var(--tile-r) var(--tile-r); }
+.half span, .flap span {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: var(--tile-h);
+  text-align: center;
+  font: 700 var(--digit-size)/var(--tile-h) var(--sans);
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+  color: var(--digit);
+}
+.top span { top: 0; }
+.bottom span { bottom: 0; }
+
+/* Hinge: a 2px gap in the card color, with notches cut into both sides. */
+.tile::after {
+  content: ""; position: absolute; left: 0; right: 0; top: 50%;
+  height: 2px; margin-top: -1px; background: var(--surface); z-index: 5;
+}
+.tile::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 50%;
+  height: 8px; margin-top: -4px; z-index: 6;
+  background:
+    radial-gradient(circle at 0 50%, var(--surface) 3px, transparent 3.5px),
+    radial-gradient(circle at 100% 50%, var(--surface) 3px, transparent 3.5px);
+}
+
+.flap { z-index: 3; backface-visibility: hidden; will-change: transform; }
+.flap.top { transform-origin: 50% 100%; animation: flip-top 0.2s cubic-bezier(0.55, 0, 0.9, 0.4) forwards; }
+.flap.bottom {
+  transform-origin: 50% 0;
+  transform: rotateX(90deg);
+  animation: flip-bottom 0.26s cubic-bezier(0.2, 0.9, 0.3, 1.25) 0.2s forwards;
+}
+@keyframes flip-top { to { transform: rotateX(-90deg); } }
+@keyframes flip-bottom { from { transform: rotateX(90deg); } to { transform: rotateX(0deg); } }
+
+/* Two-digit scores split the side into two flaps; three digits into three. */
+.tiles:has(> :nth-child(2)) { --digit-size: var(--digit-2, 52px); }
+.tiles:has(> :nth-child(3)) { --digit-size: var(--digit-3, 36px); gap: 3px; }
+
+/* ---- Foot: ball, win rate, undo ------------------------------------------------ */
+
+.foot { display: flex; align-items: center; gap: 8px; height: 32px; margin-right: -6px; }
+.ball { flex: none; width: 20px; height: 20px; fill: none; stroke: var(--ink); stroke-width: 1.5; }
+.ball .hole { fill: var(--ink); stroke: none; }
+.rate { flex: 1; font-size: 14.5px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.undo { width: 32px; height: 32px; color: var(--ink); position: relative; }
+.undo:hover { background: rgba(31, 36, 9, 0.08); }
+.undo svg {
+  width: 17px; height: 17px; fill: none; stroke: currentColor;
+  stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round;
+}
+/* Hold-to-reset: a ring fills around the button while held. */
+.undo::after {
+  content: ""; position: absolute; inset: 0; border-radius: 50%;
+  border: 1.5px solid var(--ink); opacity: 0; transform: scale(0.5);
+}
+.undo.holding::after { animation: arm 0.9s linear forwards; }
+@keyframes arm { to { opacity: 1; transform: scale(1); } }
+.undo.done svg { animation: w-spin 0.5s var(--ease); }
+
+/* ---- Recent form: only at 2x2 ------------------------------------------------- */
+
+.form { display: none; }
+.form i {
+  width: 12px; height: 12px; border-radius: 50%; box-sizing: border-box;
+  border: 1.5px solid var(--ink); opacity: 0.25;
+}
+.form i.w { background: var(--ink); opacity: 1; }
+.form i.l { opacity: 1; }
+.form i.new { animation: pop 0.35s var(--spring); }
+@keyframes pop { from { transform: scale(0.2); } to { transform: none; } }
+
+/* ---- Sizes ------------------------------------------------------------------- */
+
+/* 2x1: the same three bands, with wide tiles. */
+.widget-card[data-size="2x1"] { --pad: 20px; --tile-h: 92px; --digit-size: 72px; --digit-2: 68px; --digit-3: 60px; }
+.widget-card[data-size="2x1"] .board { gap: 12px; }
+
+/* 2x2: a big scoreboard, plus the last 10 games. */
+.widget-card[data-size="2x2"] { --pad: 22px; --tile-h: 200px; --tile-r: 16px; --digit-size: 150px; --digit-2: 120px; --digit-3: 84px; }
+.widget-card[data-size="2x2"] .board { gap: 14px; }
+.widget-card[data-size="2x2"] .tile { perspective: 520px; }
+.widget-card[data-size="2x2"] .lbl { font-size: 17px; }
+.widget-card[data-size="2x2"] .form { display: flex; justify-content: space-between; padding: 0 4px; }
+.widget-card[data-size="2x2"] .rate { font-size: 15px; }

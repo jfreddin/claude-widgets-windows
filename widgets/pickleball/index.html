@@ -1,0 +1,38 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="/_kit/kit.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="card">
+    <div class="board">
+      <div class="side">
+        <span class="lbl">Wins</span>
+        <button class="tiles" id="wins" aria-label="Add a win"></button>
+      </div>
+      <div class="side">
+        <span class="lbl">Losses</span>
+        <button class="tiles" id="losses" aria-label="Add a loss"></button>
+      </div>
+    </div>
+
+    <div class="form" id="form"></div>
+
+    <div class="foot">
+      <svg class="ball" viewBox="0 0 20 20" aria-hidden="true">
+        <circle cx="10" cy="10" r="8.25"/>
+        <circle class="hole" cx="10" cy="5.6" r="1.15"/><circle class="hole" cx="5.8" cy="9" r="1.15"/>
+        <circle class="hole" cx="14.2" cy="9" r="1.15"/><circle class="hole" cx="7.4" cy="13.8" r="1.15"/>
+        <circle class="hole" cx="12.6" cy="13.8" r="1.15"/><circle class="hole" cx="10" cy="10" r="1.15"/>
+      </svg>
+      <span class="rate num" id="rate">No games yet</span>
+      <button class="icon-btn undo" id="undo" title="Undo last game · hold to reset" aria-label="Undo last game">
+        <svg viewBox="0 0 16 16"><path d="M5.5 3.5L2.5 6.5l3 3"/><path d="M2.5 6.5h7a4 4 0 0 1 0 8h-2"/></svg>
+      </button>
+    </div>
+  </div>
+  <script src="main.js"></script>
+</body>
+</html>

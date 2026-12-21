@@ -1,0 +1,25 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="/_kit/kit.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="card">
+    <div class="stripe"></div>
+
+    <header class="bar">
+      <div class="count"><span id="count">0</span> unread</div>
+      <nav class="tools">
+        <button class="icon-btn" id="prev" aria-label="Newer letters" title="Newer"><svg viewBox="0 0 16 16"><path d="M10 3.5L5.5 8l4.5 4.5"/></svg></button>
+        <button class="icon-btn" id="next" aria-label="Older letters" title="Older"><svg viewBox="0 0 16 16"><path d="M6 3.5L10.5 8 6 12.5"/></svg></button>
+        <button class="icon-btn" id="refresh" aria-label="Refresh" title="Refresh"><svg viewBox="0 0 16 16"><path d="M13 8a5 5 0 1 1-1.5-3.6"/><path d="M13 2.5v3h-3"/></svg></button>
+      </nav>
+    </header>
+
+    <ul class="letters" id="letters"></ul>
+  </div>
+  <script src="main.js"></script>
+</body>
+</html>

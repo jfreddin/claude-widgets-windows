@@ -1,0 +1,12 @@
+# Build output
+/target/
+
+# Per-machine data written by the host
+webview-data/
+widgets/.state.json
+
+# Logs, shortcuts, OS clutter
+*.log
+*.lnk
+Thumbs.db
+.DS_Store

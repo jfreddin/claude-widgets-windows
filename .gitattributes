@@ -1,0 +1,4 @@
+# Keep checkouts identical on every machine (Git for Windows defaults to CRLF).
+* text=auto eol=lf
+*.ps1 text eol=crlf
+*.ico binary

@@ -1,0 +1,93 @@
+{
+  "_note": "Sample meetings. Times are relative to today (day 0 = today, 1 = tomorrow) so the sample always looks live. Real data can use ISO start/end instead; \"location\" is optional (defaults to the call provider); see loadMeetings() in main.js.",
+  "meetings": [
+    {
+      "id": "e1",
+      "title": "Onboarding v2 review",
+      "day": 0,
+      "start": "09:30",
+      "end": "10:00",
+      "link": "https://meet.google.com/abc-defg-hij",
+      "with": [
+        "Maya Chen",
+        "Leo Park",
+        "Sara Ito"
+      ],
+      "notes": [
+        "Bring the 3 flow variants",
+        "Decide on the skip button",
+        "Leo presents metrics first"
+      ],
+      "location": "Google Meet"
+    },
+    {
+      "id": "e2",
+      "title": "Q1 planning sync",
+      "day": 0,
+      "start": "11:30",
+      "end": "12:15",
+      "link": "https://zoom.us/j/81234567890",
+      "with": [
+        "Daniel Okafor",
+        "Priya Nair",
+        "Tom Reyes",
+        "Ana Silva"
+      ],
+      "notes": [
+        "Roadmap comments due Tuesday",
+        "Open question: Q1 hiring plan",
+        "You own the budget slide"
+      ],
+      "location": "Zoom · Room 4B"
+    },
+    {
+      "id": "e3",
+      "title": "1:1 with Daniel",
+      "day": 0,
+      "start": "14:00",
+      "end": "14:30",
+      "link": "https://meet.google.com/kln-opqr-stu",
+      "with": [
+        "Daniel Okafor"
+      ],
+      "notes": [
+        "Promo packet feedback",
+        "Vacation dates Jan 14–21"
+      ],
+      "location": "Google Meet"
+    },
+    {
+      "id": "e4",
+      "title": "Lumen Labs call",
+      "day": 0,
+      "start": "16:30",
+      "end": "17:00",
+      "link": "https://teams.microsoft.com/l/meetup-join/19%3ameeting_sample",
+      "with": [
+        "Rachel Kim",
+        "Ola Bassey"
+      ],
+      "notes": [
+        "Renewal is up in February",
+        "They asked about SSO",
+        "Keep it to 25 min"
+      ],
+      "location": "Teams"
+    },
+    {
+      "id": "e5",
+      "title": "Team standup",
+      "day": 1,
+      "start": "09:00",
+      "end": "09:15",
+      "link": "https://meet.google.com/vwx-yzab-cde",
+      "with": [
+        "Product team"
+      ],
+      "notes": [
+        "Share yesterday's planning outcome"
+      ],
+      "location": "Google Meet"
+    }
+  ]
+}

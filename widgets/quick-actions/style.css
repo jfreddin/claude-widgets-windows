@@ -1,0 +1,100 @@
+:root {
+  --surface: #F6F2E9;          /* warm paper cream */
+  --ink: #1F1C17;
+  --inset: #EAE3D3;            /* deeper cream for result states */
+  --hairline: rgba(31, 28, 23, 0.1);
+  --accent: #C8553D;           /* terracotta */
+  --error: #B3261E;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 16px 18px;
+}
+
+.head { display: flex; flex-direction: column; gap: 3px; }
+.head h1 { margin: 0; font-size: 36px; white-space: nowrap; }
+.head .meta { font-size: var(--text-min); white-space: nowrap; }
+
+/* ---- Pills ----------------------------------------------------------------- */
+
+.pills {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.pill {
+  width: 100%;
+  height: 32px;
+  justify-content: flex-start;
+  padding: 0 14px 0 10px;
+  background: var(--ink);
+  color: var(--surface);
+  overflow: hidden;
+}
+.pill.accent { background: var(--accent); }
+
+.pill .ico {
+  position: relative;
+  flex: none;
+  width: 18px;
+  height: 18px;
+  display: grid;
+  place-items: center;
+}
+.pill svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: opacity 0.2s, transform 0.3s var(--spring);
+}
+.pill .lbl { overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+
+/* Running: the icon gives way to a spinning arc on the same spot. */
+.pill .ico::after {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  border-radius: 50%;
+  border: 1.5px solid currentColor;
+  border-right-color: transparent;
+  opacity: 0;
+  transform: scale(0.6);
+  transition: opacity 0.2s, transform 0.3s var(--spring);
+}
+.pill.busy svg { opacity: 0; transform: scale(0.6); }
+.pill.busy .ico::after { opacity: 1; transform: none; animation: w-spin 0.7s linear infinite; }
+
+/* Done: the pill turns to paper and shows the answer in place. */
+.pill.done, .pill.fail {
+  background: var(--inset);
+  color: var(--ink);
+}
+.pill.fail { color: var(--error); }
+.pill.done .lbl, .pill.fail .lbl { animation: w-fade-up 0.35s var(--ease) both; font-variant-numeric: tabular-nums; }
+.pill.done svg, .pill.fail svg { animation: w-fade-up 0.35s var(--ease) both; }
+
+/* ---- Sizes ----------------------------------------------------------------- */
+
+/* 1x1: just the four actions, one full-width 36px pill each. */
+.widget-card[data-size="1x1"] { padding: 16px; justify-content: center; }
+.widget-card[data-size="1x1"] .head { display: none; }
+.widget-card[data-size="1x1"] .head .meta { font-size: var(--text-min); overflow: hidden; text-overflow: ellipsis; }
+.widget-card[data-size="1x1"] .head .tail { display: none; }
+.widget-card[data-size="1x1"] .pills { grid-template-columns: 1fr; gap: 6px; }
+.widget-card[data-size="1x1"] .pill { height: 36px; font-size: var(--text-min); }
+
+/* 2x2: a bigger greeting and tall, full-width pills with room for the answers. */
+.widget-card[data-size="2x2"] { padding: 22px 22px 20px; }
+.widget-card[data-size="2x2"] .head h1 { font-size: 46px; }
+.widget-card[data-size="2x2"] .head .meta { font-size: 14.5px; }
+.widget-card[data-size="2x2"] .pills { grid-template-columns: 1fr; gap: 10px; }
+.widget-card[data-size="2x2"] .pill { height: 46px; padding: 0 18px 0 14px; gap: 10px; font-size: 14px; }
+.widget-card[data-size="2x2"] .pill svg { width: 17px; height: 17px; }

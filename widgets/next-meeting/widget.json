@@ -1,0 +1,15 @@
+{
+  "name": "Meeting Prep",
+  "size": "2x1",
+  "supportedSizes": ["1x1", "2x1", "2x2"],
+  "pinned": false,
+  "position": [-482, 268],
+  "scripts": {
+    "join": {
+      "run": "powershell.exe",
+      "args": ["-NoProfile", "-NonInteractive", "-Command",
+        "$u = $env:WIDGET_INPUT; if ($u -is [string] -and $u -match '^https://(meet\\.google\\.com|([a-z0-9-]+\\.)?zoom\\.us|teams\\.microsoft\\.com|teams\\.live\\.com)/[^\\s]*$') { Start-Process $u } else { [Console]::Error.WriteLine('Only Meet, Zoom or Teams links can be opened'); exit 2 }"],
+      "timeout": 10
+    }
+  }
+}

@@ -1,0 +1,96 @@
+/* Pomodoro: a tomato-red kitchen timer that turns forest green on breaks. */
+:root {
+  --surface: #A91D48;               /* crimson: focus */
+  --deep: #861438;                  /* darker crimson for the 2x1 anchor zone */
+  --ink: #FFFFFF;
+  --ink-2: rgba(255, 255, 255, 0.86);
+  --track: rgba(255, 255, 255, 0.24);
+  --inset: rgba(70, 0, 22, 0.28);
+  --hairline: rgba(60, 0, 20, 0.35);
+  --radius: 28px;
+}
+html[data-phase="short"], html[data-phase="long"] {
+  --surface: #1F6E43;               /* forest: break */
+  --deep: #17573A;
+  --inset: rgba(0, 40, 18, 0.3);
+  --hairline: rgba(0, 40, 18, 0.4);
+}
+
+.card { display: flex; flex-direction: column; justify-content: space-between; gap: 8px; color: var(--ink); }
+.dial, .deck { min-width: 0; box-sizing: border-box; display: flex; flex-direction: column; }
+.deck { gap: 12px; }
+
+/* ---- Dial: phase, time, end time ---------------------------------------------- */
+
+.head { display: flex; align-items: center; gap: 7px; font-size: 15px; font-weight: 600; letter-spacing: -0.01em; white-space: nowrap; }
+.tomato { flex: none; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.hero { margin-top: 8px; font-weight: 700; letter-spacing: -0.035em; }
+.hero.bump { animation: bump 0.4s var(--spring); }
+@keyframes bump { from { transform: scale(0.94); opacity: 0.6; } to { transform: none; opacity: 1; } }
+#ends { display: none; margin-top: 6px; color: var(--ink-2); opacity: 1; font-size: 14px; }
+
+/* ---- Progress: four round segments, or minute ticks at 2x2 -------------------- */
+
+.rounds, .ticks { display: flex; gap: 5px; height: var(--bar-h); }
+.rounds i, .ticks i {
+  flex: 1; min-width: 0; height: 100%; border-radius: 9999px;
+  background: var(--track); overflow: hidden; position: relative;
+}
+.rounds i b {
+  position: absolute; inset: 0; border-radius: inherit; background: var(--ink);
+  transform-origin: left center; transform: scaleX(0);
+  transition: transform 1s linear;
+}
+.ticks { display: none; gap: 4px; }
+.ticks i { transition: opacity 0.3s; }
+.ticks i.on { background: var(--ink); }
+.ticks i.now { background: var(--ink); opacity: 0.55; }
+
+.round-lbl { display: none; font-size: 15px; font-weight: 500; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+
+/* ---- Controls ------------------------------------------------------------------- */
+
+#modes { display: none; }
+#modes > button { color: var(--ink); height: 32px; }
+#modes > button[aria-pressed="true"] { background: #FFFFFF; color: var(--surface); font-weight: 600; }
+
+.actions { display: flex; align-items: center; gap: 6px; margin-right: -4px; }
+.go {
+  flex: 1; height: var(--cta-h); background: #FFFFFF; color: var(--surface);
+  font-size: 15px; font-weight: 600;
+}
+.go:hover { transform: translateY(-1px); }
+.icon-btn { flex: none; color: var(--ink); }
+.icon-btn:hover { background: rgba(255, 255, 255, 0.14); }
+.icon-btn svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.skip { display: none; }
+.reset.spin svg { animation: w-spin 0.5s var(--ease); }
+
+/* ---- 1x1: label, time, rounds bar, Start ---------------------------------------- */
+
+.widget-card[data-size="1x1"] .hero { font-size: 44px; }
+
+/* ---- 2x1: full-bleed tonal split ------------------------------------------------ */
+
+.widget-card[data-size="2x1"] { display: grid; grid-template-columns: 42% 58%; padding: 0; gap: 0; }
+.widget-card[data-size="2x1"] .dial { background: var(--deep); padding: 18px 14px 18px 18px; }
+.widget-card[data-size="2x1"] .hero { margin-top: auto; font-size: 44px; }
+.widget-card[data-size="2x1"] #ends { display: block; }
+.widget-card[data-size="2x1"] .deck { padding: 20px 18px 18px 18px; justify-content: flex-end; gap: 12px; }
+.widget-card[data-size="2x1"] .round-lbl { display: block; order: -1; margin-bottom: auto; }
+.widget-card[data-size="2x1"] .skip { display: inline-grid; }
+
+/* ---- 2x2: big dial, phase switch, minute ticks ---------------------------------- */
+
+.widget-card[data-size="2x2"] { --pad: 22px; }
+.widget-card[data-size="2x2"] .head { font-size: 17px; }
+.widget-card[data-size="2x2"] .tomato { width: 20px; height: 20px; }
+.widget-card[data-size="2x2"] .hero { font-size: 104px; margin-top: 14px; letter-spacing: -0.045em; }
+.widget-card[data-size="2x2"] #ends { display: block; font-size: 15px; margin-top: 8px; }
+.widget-card[data-size="2x2"] #modes { display: flex; }
+.widget-card[data-size="2x2"] #modes > button { flex: 1; font-size: 14px; }
+.widget-card[data-size="2x2"] .rounds { display: none; }
+.widget-card[data-size="2x2"] .ticks { display: flex; }
+.widget-card[data-size="2x2"] .round-lbl { display: block; }
+.widget-card[data-size="2x2"] .skip { display: inline-grid; }
+.widget-card[data-size="2x2"] .go { height: 40px; }

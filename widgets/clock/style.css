@@ -1,0 +1,153 @@
+:root {
+  --surface: #E2F841;               /* electric lime card */
+  --ink: #23270D;                   /* tinted dark olive, never pure black */
+  --ink-2: rgba(35, 39, 13, 0.8);
+  --hairline: rgba(35, 39, 13, 0.12);
+  --tile-top: #1D200E;              /* olive-black, a hair lighter on top for depth */
+  --tile-bottom: #181A0B;
+  --digit: #E2F841;                 /* same lime: screen-printed, not stark white */
+  --radius: 28px;
+  --pad: 20px;
+  --tile-h: 100px;
+  --digit-size: 76px;
+  --tile-r: 12px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* ---- Split-flap board ---------------------------------------------------- */
+
+/* Tiles stretch so the board's edges line up exactly with the footer row. */
+.board { display: flex; align-items: center; gap: 5px; }
+
+.tile {
+  position: relative;
+  flex: 1;
+  height: var(--tile-h);
+  border-radius: var(--tile-r);
+  perspective: 320px;
+}
+
+.half, .flap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 50%;
+  overflow: hidden;
+}
+.half.top, .flap.top {
+  top: 0;
+  background: var(--tile-top);
+  border-radius: var(--tile-r) var(--tile-r) 0 0;
+}
+.half.bottom, .flap.bottom {
+  bottom: 0;
+  background: var(--tile-bottom);
+  border-radius: 0 0 var(--tile-r) var(--tile-r);
+}
+
+/* Every half (static or flap) renders the same full-height glyph from the same
+   origin and clips to its half, so the two halves always meet without a shift. */
+.half span, .flap span {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: var(--tile-h);
+  text-align: center;
+  font: 600 var(--digit-size)/var(--tile-h) var(--sans);
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  color: var(--digit);
+}
+.top span { top: 0; }
+.bottom span { bottom: 0; }
+
+/* The hinge: a crisp 2px gap in the card color... */
+.tile::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 2px;
+  margin-top: -1px;
+  background: var(--surface);
+  z-index: 5;
+}
+/* ...with 3px notches cut into both side edges. */
+.tile::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 6px;
+  margin-top: -3px;
+  z-index: 6;
+  background:
+    radial-gradient(circle at 0 50%, var(--surface) 3px, transparent 3.5px),
+    radial-gradient(circle at 100% 50%, var(--surface) 3px, transparent 3.5px);
+}
+
+/* Flip: the old top half falls away, then the new bottom half swings down. */
+.flap { z-index: 3; backface-visibility: hidden; will-change: transform; }
+.flap.top {
+  transform-origin: 50% 100%;
+  animation: flip-top 0.22s cubic-bezier(0.55, 0, 0.9, 0.4) forwards;
+}
+.flap.bottom {
+  transform-origin: 50% 0;
+  transform: rotateX(90deg);
+  animation: flip-bottom 0.28s cubic-bezier(0.2, 0.9, 0.3, 1.25) 0.22s forwards;
+}
+@keyframes flip-top { to { transform: rotateX(-90deg); } }
+@keyframes flip-bottom { from { transform: rotateX(90deg); } to { transform: rotateX(0deg); } }
+
+/* Colon: olive ink, blinks once a second with stepped opacity. */
+.colon {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 0 6px;
+}
+.colon i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--ink);
+  animation: blink 2s steps(1, end) infinite;
+}
+@keyframes blink { 50% { opacity: 0.25; } }
+
+/* ---- Footer metadata ----------------------------------------------------- */
+
+.foot { font-size: var(--text-min); line-height: 1; }
+.when b { font-weight: 600; color: var(--ink); }
+.foot .meta { font-size: var(--text-min); color: var(--ink-2); opacity: 1; }
+.when .meta { margin-left: 4px; }
+
+/* ---- Sizes --------------------------------------------------------------- */
+/* 2x1: one row HH:MM (the defaults above).
+   1x1 and 2x2: hours stacked over minutes, like a desk flip clock. */
+
+.widget-card[data-size="1x1"],
+.widget-card[data-size="2x2"] { --pad: 18px; }
+.widget-card[data-size="1x1"] .board,
+.widget-card[data-size="2x2"] .board { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+.widget-card[data-size="1x1"] .colon,
+.widget-card[data-size="2x2"] .colon { display: none; }
+
+.widget-card[data-size="1x1"] { --tile-h: 62px; --digit-size: 50px; --tile-r: 10px; }
+.widget-card[data-size="1x1"] .foot,
+.widget-card[data-size="1x1"] .foot .meta { font-size: var(--text-min); }
+.widget-card[data-size="1x1"] #date { display: none; }
+
+.widget-card[data-size="2x2"] { --pad: 22px; --tile-h: 146px; --digit-size: 116px; --tile-r: 16px; }
+.widget-card[data-size="2x2"] .tile { perspective: 520px; }
+.widget-card[data-size="2x2"] .foot,
+.widget-card[data-size="2x2"] .foot .meta { font-size: 15px; }

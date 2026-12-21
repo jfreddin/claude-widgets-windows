@@ -1,0 +1,39 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="/_kit/kit.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="card mono">
+    <div class="spread prompt">
+      <span><span class="path">~</span> <span class="sigil">$</span> sys --watch<span class="cursor"></span></span>
+      <span class="meta" id="uptime">up —</span>
+    </div>
+
+    <div class="main">
+      <div class="readout">
+        <div class="hero mono" id="cpu">--<small>%</small></div>
+        <div class="meta">cpu load</div>
+      </div>
+      <div class="bars">
+        <div class="bar cpu"><span class="k">cpu</span><div class="seg" id="cpuSeg"></div></div>
+        <div class="bar mem"><span class="k">mem</span><div class="seg" id="memSeg"></div><span class="v num" id="memPct">--%</span></div>
+      </div>
+    </div>
+
+    <div class="cores">
+      <div class="spread"><span class="meta">per core</span><span class="meta" id="coreCount"></span></div>
+      <div class="core-grid" id="coreGrid"></div>
+    </div>
+
+    <div class="inset spread foot num">
+      <span><span class="dim">rx</span> <b id="down">—</b></span>
+      <span><span class="dim">tx</span> <b id="up">—</b></span>
+      <span><b id="mem">—</b><span class="dim" id="cores"></span></span>
+    </div>
+  </div>
+  <script src="main.js"></script>
+</body>
+</html>

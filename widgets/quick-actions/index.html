@@ -1,0 +1,36 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="/_kit/kit.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="card">
+    <div class="head">
+      <h1 class="serif hero" id="greet">Hello.</h1>
+      <span class="meta" id="today"></span>
+    </div>
+
+    <div class="pills">
+      <button class="pill" data-run="ip">
+        <span class="ico"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6"/><path d="M2 8h12M8 2c2 2.2 2 9.8 0 12M8 2c-2 2.2-2 9.8 0 12"/></svg></span>
+        <span class="lbl">IP address</span>
+      </button>
+      <button class="pill" data-run="disk" data-short=" of ">
+        <span class="ico"><svg viewBox="0 0 16 16"><ellipse cx="8" cy="4" rx="5.5" ry="2"/><path d="M2.5 4v8c0 1.1 2.5 2 5.5 2s5.5-.9 5.5-2V4M2.5 8c0 1.1 2.5 2 5.5 2s5.5-.9 5.5-2"/></svg></span>
+        <span class="lbl">Disk space</span>
+      </button>
+      <button class="pill" data-run="top" data-short="·">
+        <span class="ico"><svg viewBox="0 0 16 16"><path d="M3 13V8M8 13V3M13 13V6"/></svg></span>
+        <span class="lbl">Top apps</span>
+      </button>
+      <button class="pill accent" data-run="lock" data-done="Locked">
+        <span class="ico"><svg viewBox="0 0 16 16"><rect x="3.5" y="7" width="9" height="7" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg></span>
+        <span class="lbl">Lock PC</span>
+      </button>
+    </div>
+  </div>
+  <script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+{
+  "name": "Clock",
+  "size": "2x1",
+  "supportedSizes": ["1x1", "2x1", "2x2"],
+  "pinned": false,
+  "position": [-40, 40]
+}

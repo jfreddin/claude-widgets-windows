@@ -1,0 +1,103 @@
+:root {
+  --surface: #450C52;                   /* deep plum */
+  --deep: #380A43;                      /* deeper plum for the week chart */
+  --ink: #FFFFFF;
+  --ink-2: rgba(243, 232, 247, 0.82);   /* pale lilac, the secondary-text floor */
+  --track: #632371;                     /* lighter plum: the bar's empty track */
+  --fill: linear-gradient(90deg, #F9A8D4, #E9C8F5);   /* pink to lavender */
+  --mint: #7EE7B8;                      /* ahead */
+  --behind: #FFB8CF;
+  --hairline: rgba(20, 0, 26, 0.4);
+  --radius: 28px;
+}
+
+.card { display: flex; padding: 0; }
+
+/* Four elements filling the square: name, hero, bar, delta. */
+.summary {
+  flex: 1;
+  min-width: 0;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 20px 20px 18px;
+}
+.name { font-size: 15px; font-weight: 500; color: var(--ink-2); }
+.hero { font-size: 40px; font-weight: 700; letter-spacing: -0.03em; }
+.hero.changed { animation: w-fade-up 0.4s var(--ease) both; }
+
+.compare { display: flex; flex-direction: column; }
+.bar {
+  position: relative;
+  height: var(--bar-h);
+  border-radius: 9999px;
+  background: var(--track);
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+.fill {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: var(--fill);
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  transition: transform 0.8s var(--ease);
+}
+/* Where last week stood at this same point. The track is as wide as the bar, so
+   translateX(p%) moves the tick p% along the bar at any size. */
+.tick-track { position: absolute; inset: 0; transform: translateX(0%); transition: transform 0.8s var(--ease); }
+.tick {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 2.5px;
+  margin-left: -1.25px;
+  border-radius: 2px;
+  background: #FFFFFF;
+  box-shadow: 0 0 0 1.5px var(--surface);
+}
+.delta { font-size: 15px; font-weight: 600; color: var(--mint); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.delta.behind { color: var(--behind); }
+.delta.even { color: var(--ink); }
+.sub { margin-top: 2px; font-size: 14.5px; color: var(--ink-2); white-space: nowrap; }
+
+/* ---- Day-by-day bars (2x1, 2x2) -------------------------------------------- */
+
+.days {
+  display: none;
+  box-sizing: border-box;
+  min-width: 0;
+  background: var(--deep);
+  padding: 20px 18px 16px;
+  gap: 6px;
+  justify-content: space-between;
+}
+.day { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 8px; min-width: 0; }
+.day span { font-size: var(--text-min); color: var(--ink-2); }
+.day.today span { color: var(--ink); font-weight: 700; }
+.pair { flex: 1; width: 100%; display: flex; justify-content: center; align-items: flex-end; gap: 3px; }
+.pair i {
+  width: 8px;
+  height: 100%;
+  border-radius: 9999px;
+  transform-origin: 50% 100%;
+  transform: scaleY(0);
+  transition: transform 0.7s var(--ease);
+}
+.pair .lw { background: var(--track); }
+.pair .tw { background: linear-gradient(180deg, #E9C8F5, #F9A8D4); }
+.day.future .tw { opacity: 0; }
+
+/* 2x1: tonal split: the summary square on plum, the week on deeper plum. */
+.widget-card[data-size="2x1"] .summary { flex: 0 0 196px; }
+.widget-card[data-size="2x1"] .days { display: flex; flex: 1; }
+
+/* 2x2: summary on top, a tall week chart below. */
+.widget-card[data-size="2x2"] { flex-direction: column; }
+.widget-card[data-size="2x2"] .summary { flex: none; height: 204px; padding: 22px 24px 20px; }
+.widget-card[data-size="2x2"] .hero { font-size: 44px; }
+.widget-card[data-size="2x2"] .days { display: flex; flex: 1; padding: 20px 24px 16px; }
+.widget-card[data-size="2x2"] .pair i { width: 12px; }
